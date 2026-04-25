@@ -34,24 +34,28 @@ class _MyAppState extends ConsumerState<MyApp> {
   UserModel? userModel;
 
   void getData(WidgetRef ref, User data) async {
-    userModel = await ref
-        .watch(authControllerProvider.notifier)
+    final user = await ref
+        .read(authControllerProvider.notifier)
         .getUserData(data.uid)
         .first;
-    ref.read(userProvider.notifier).update((state) => userModel);
+    ref.read(userProvider.notifier).update((state) => user);
   }
 
   @override
   Widget build(BuildContext context) {
+    final userModel = ref.watch(userProvider);
+
     return ref.watch(authStateChangeProvider).when(
           data: (data) => MaterialApp.router(
             debugShowCheckedModeBanner: false,
-            title: 'Reddit Tutorial',
+            title: 'ThreadSpace',
             theme: ref.watch(themeNotifierProvider),
             routerDelegate: RoutemasterDelegate(
               routesBuilder: (context) {
                 if (data != null) {
-                  getData(ref, data);
+                  if (userModel == null || userModel.uid != data.uid) {
+                    getData(ref, data);
+                  }
                   if (userModel != null) {
                     return loggedInRoute;
                   }

@@ -79,7 +79,7 @@ class _EditCommunityScreenState extends ConsumerState<EditCommunityScreen> {
 
     return ref.watch(getCommunityByNameProvider(widget.name)).when(
           data: (community) => Scaffold(
-            backgroundColor: currentTheme.backgroundColor,
+            backgroundColor: currentTheme.scaffoldBackgroundColor,
             appBar: AppBar(
               title: const Text('Edit Community'),
               centerTitle: false,
@@ -108,7 +108,7 @@ class _EditCommunityScreenState extends ConsumerState<EditCommunityScreen> {
                                     radius: const Radius.circular(10),
                                     dashPattern: const [10, 4],
                                     strokeCap: StrokeCap.round,
-                                    color: currentTheme.textTheme.bodyText2!.color!,
+                                    color: currentTheme.textTheme.bodyMedium!.color!,
                                     child: Container(
                                       width: double.infinity,
                                       height: 150,
@@ -116,9 +116,9 @@ class _EditCommunityScreenState extends ConsumerState<EditCommunityScreen> {
                                         borderRadius: BorderRadius.circular(10),
                                       ),
                                       child: bannerWebFile != null
-                                          ? Image.memory(bannerWebFile!)
+                                          ? Image.memory(bannerWebFile!, fit: BoxFit.cover)
                                           : bannerFile != null
-                                              ? Image.file(bannerFile!)
+                                              ? Image.file(bannerFile!, fit: BoxFit.cover)
                                               : community.banner.isEmpty || community.banner == Constants.bannerDefault
                                                   ? const Center(
                                                       child: Icon(
@@ -126,7 +126,7 @@ class _EditCommunityScreenState extends ConsumerState<EditCommunityScreen> {
                                                         size: 40,
                                                       ),
                                                     )
-                                                  : Image.network(community.banner),
+                                                  : Image.network(community.banner, fit: BoxFit.cover),
                                     ),
                                   ),
                                 ),

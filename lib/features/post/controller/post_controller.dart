@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:reddit_tutorial/core/enums/enums.dart';
 import 'package:reddit_tutorial/core/providers/storage_repository_provider.dart';
 import 'package:reddit_tutorial/core/utils.dart';
+import 'package:reddit_tutorial/core/constants/api_keys.dart';
 import 'package:reddit_tutorial/features/auth/controlller/auth_controller.dart';
 import 'package:reddit_tutorial/features/post/repository/post_repository.dart';
 import 'package:reddit_tutorial/features/user_profile/controller/user_profile_controller.dart';
@@ -13,6 +14,7 @@ import 'package:reddit_tutorial/models/community_model.dart';
 import 'package:reddit_tutorial/models/post_model.dart';
 import 'package:routemaster/routemaster.dart';
 import 'package:uuid/uuid.dart';
+import 'package:google_generative_ai/google_generative_ai.dart';
 
 final postControllerProvider = StateNotifierProvider<PostController, bool>((ref) {
   final postRepository = ref.watch(postRepositoryProvider);
@@ -57,6 +59,28 @@ class PostController extends StateNotifier<bool> {
         _storageRepository = storageRepository,
         super(false);
 
+  Future<bool> _isToxic(String text) async {
+    try {
+      final model = GenerativeModel(
+        model: 'gemini-flash-latest',
+        apiKey: ApiKeys.geminiApiKey,
+      );
+      final prompt = "Analyze the following text for toxicity. You must be EXTREMELY STRICT. If the text contains any insults, negativity, hate, or mean words (even mild ones like 'stupid' or 'hate'), reply with exactly the word 'TOXIC'. Otherwise, reply with exactly 'SAFE'. Do not include any other words.\n\nText: \"$text\"";
+      final content = [Content.text(prompt)];
+      final response = await model.generateContent(content);
+      
+      final result = response.text?.trim().toUpperCase() ?? 'SAFE';
+      return result.contains('TOXIC');
+    } catch (e) {
+      print('Toxicity Check Error: $e');
+      // If Gemini blocks the request due to its own safety ratings, it means the text IS toxic!
+      if (e.toString().contains('safety') || e.toString().contains('blocked')) {
+        return true;
+      }
+      return false; // Fail open if API is down for other reasons
+    }
+  }
+
   void shareTextPost({
     required BuildContext context,
     required String title,
@@ -64,6 +88,14 @@ class PostController extends StateNotifier<bool> {
     required String description,
   }) async {
     state = true;
+    
+    final isToxic = await _isToxic('$title $description');
+    if (isToxic) {
+      state = false;
+      showSnackBar(context, 'Post blocked: Violates community guidelines for toxicity.');
+      return;
+    }
+
     String postId = const Uuid().v1();
     final user = _ref.read(userProvider)!;
 
@@ -99,6 +131,14 @@ class PostController extends StateNotifier<bool> {
     required String link,
   }) async {
     state = true;
+    
+    final isToxic = await _isToxic('$title $link');
+    if (isToxic) {
+      state = false;
+      showSnackBar(context, 'Post blocked: Violates community guidelines for toxicity.');
+      return;
+    }
+
     String postId = const Uuid().v1();
     final user = _ref.read(userProvider)!;
 
@@ -135,6 +175,14 @@ class PostController extends StateNotifier<bool> {
     required Uint8List? webFile,
   }) async {
     state = true;
+    
+    final isToxic = await _isToxic(title);
+    if (isToxic) {
+      state = false;
+      showSnackBar(context, 'Post blocked: Violates community guidelines for toxicity.');
+      return;
+    }
+
     String postId = const Uuid().v1();
     final user = _ref.read(userProvider)!;
     final imageRes = await _storageRepository.storeFile(
@@ -207,6 +255,15 @@ class PostController extends StateNotifier<bool> {
     required String text,
     required Post post,
   }) async {
+    state = true;
+    final isToxic = await _isToxic(text);
+    if (isToxic) {
+      state = false;
+      showSnackBar(context, 'Comment blocked: Violates community guidelines for toxicity.');
+      return;
+    }
+    state = false;
+
     final user = _ref.read(userProvider)!;
     String commentId = const Uuid().v1();
     Comment comment = Comment(

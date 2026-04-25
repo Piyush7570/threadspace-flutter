@@ -1,55 +1,63 @@
-# Reddit Clone
+# 📱 ThreadSpace (with AI Toxicity Detection)
 
-Responsive Full Stack Reddit Clone - Works on Android, iOS & Web! 
+A fully functional, cross-platform community discussion app built with modern mobile development frameworks. This application successfully mimics the core features of Reddit, allowing users to authenticate, create and join communities, share multimedia posts, and engage in threaded discussions. 
 
-## Features
-- Google/Guest Authentication
-- Create, Join community
-- Community Profile (Avatar, Banner, Members) 
-- Edit Description and Avatar of community
-- Post (link only, photo, text only) 
-- Displaying posts from communities user is part of
-- Upvote, Downvote
-- Comment
-- Award the Post
-- Update Karma
-- Add Moderators
-- Moderator- remove post
-- Delete post
-- User Profile (Avatar, Banner) 
-- Theme Switch
-- Cross Platform
-- Responsive UI
-- Latest posts (instead of home, display this to guest users) 
+**✨ Standout Feature:** This app integrates **Google Gemini AI** to act as a real-time, automated community moderator!
 
-## YouTube
-I have created a tutorial based on this, do check it out on my channel [Rivaan Ranawat](https://youtu.be/B8Sx7wGiY-s) 
+## 🛠️ Technology Stack
+* **Frontend Framework:** Flutter (Dart 3.x)
+* **State Management:** Riverpod
+* **Backend Database:** Firebase Cloud Firestore (NoSQL)
+* **Authentication:** Firebase Auth (Google Sign-In)
+* **Routing:** Routemaster (URL-based navigation for Web & Mobile)
+* **Artificial Intelligence:** Google Gemini API (`google_generative_ai` SDK)
 
-<p align="center">
-  <img width="600" src="https://github.com/RivaanRanawat/flutter-reddit-clone/blob/master/screenshot.png" alt="Youtube Tutorial Image">
-</p>
+---
 
+## ✨ Key Features
 
-## Installation
-After cloning this repository, migrate to ```flutter-reddit-clone``` folder. Then, follow the following steps:
-- Create Firebase Project
-- Enable Authentication (Google Sign In, Guest Sign In)
-- Make Firestore Rules
-- Create Android, iOS & Web Apps
-- Use FlutterFire CLI to add the Firebase Project to this app.
-Then run the following commands to run your app:
-```bash
-  flutter pub get
-  open -a simulator (to get iOS Simulator)
-  flutter run
-  flutter run -d chrome --web-renderer html (to see the best output)
-```
+### 1. Authentication & User Profiles
+* Seamless Google Sign-In integration for both Web and Desktop/Mobile platforms.
+* Dynamic user profiles featuring customizable avatars and banner images.
+* **Karma System:** Users automatically gain or lose "Karma" points based on their activity (posting, commenting, receiving awards).
 
-## Tech Used
-**Server**: Firebase Auth, Firebase Storage, Firebase Firestore
+### 2. Community (Subreddit) Management
+* Users can create their own custom communities (`r/communityName`).
+* Moderation tools allow community creators to assign other members as moderators.
+* Real-time tracking of community member counts and joined statuses.
 
-**Client**: Flutter, Riverpod 2.0, Routemaster
-    
-## Feedback
+### 3. Post & Comment Ecosystem
+* Support for multiple post formats: Text, Link (with automatic link previews), and Image posts.
+* Upvote and Downvote functionality that dynamically calculates a post's total score.
+* **Smart Mentions:** Replying to a comment automatically tags the original author.
+* **Award System:** Users can grant special awards to high-quality posts.
 
-If you have any feedback, please reach out to me at namanrivaan@gmail.com
+### 4. 🤖 AI Toxicity Moderation
+Integrated Google's state-of-the-art **Gemini Flash** AI to act as an automated moderation bot. 
+* Before any post or comment is saved to the database, the text is quietly sent to Gemini for analysis.
+* If Gemini detects severe insults, hate speech, or toxicity, the post is instantly blocked from the platform and the user is warned via a Snackbar notification.
+
+---
+
+## 🚀 How to Run Locally
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/flutter-reddit-clone.git
+   ```
+2. **Install dependencies:**
+   ```bash
+   flutter pub get
+   ```
+3. **Add your Gemini API Key:**
+   * Create a file at `lib/core/constants/api_keys.dart`
+   * Add the following code:
+     ```dart
+     class ApiKeys {
+       static const String geminiApiKey = 'YOUR_API_KEY_HERE';
+     }
+     ```
+4. **Run the app:**
+   ```bash
+   flutter run
+   ```

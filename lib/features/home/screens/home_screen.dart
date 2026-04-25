@@ -80,7 +80,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ? null
           : CupertinoTabBar(
               activeColor: currentTheme.iconTheme.color,
-              backgroundColor: currentTheme.backgroundColor,
+              backgroundColor: currentTheme.scaffoldBackgroundColor,
               items: const [
                 BottomNavigationBarItem(
                   icon: Icon(Icons.home),

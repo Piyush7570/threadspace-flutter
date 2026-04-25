@@ -87,8 +87,11 @@ class AuthRepository {
       }
       return right(userModel);
     } on FirebaseException catch (e) {
+      print('🔥 Firebase Exception in Google Sign In: ${e.message}');
       throw e.message!;
-    } catch (e) {
+    } catch (e, stacktrace) {
+      print('❌ General Exception in Google Sign In: $e');
+      print('❌ Stacktrace: $stacktrace');
       return left(Failure(e.toString()));
     }
   }

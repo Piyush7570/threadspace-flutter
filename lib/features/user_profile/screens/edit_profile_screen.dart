@@ -94,7 +94,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
 
     return ref.watch(getUserDataProvider(widget.uid)).when(
           data: (user) => Scaffold(
-            backgroundColor: currentTheme.backgroundColor,
+            backgroundColor: currentTheme.scaffoldBackgroundColor,
             appBar: AppBar(
               title: const Text('Edit Profile'),
               centerTitle: false,
@@ -123,7 +123,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                                     radius: const Radius.circular(10),
                                     dashPattern: const [10, 4],
                                     strokeCap: StrokeCap.round,
-                                    color: currentTheme.textTheme.bodyText2!.color!,
+                                    color: currentTheme.textTheme.bodyMedium!.color!,
                                     child: Container(
                                       width: double.infinity,
                                       height: 150,
@@ -131,9 +131,9 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                                         borderRadius: BorderRadius.circular(10),
                                       ),
                                       child: bannerWebFile != null
-                                          ? Image.memory(bannerWebFile!)
+                                          ? Image.memory(bannerWebFile!, fit: BoxFit.cover)
                                           : bannerFile != null
-                                              ? Image.file(bannerFile!)
+                                              ? Image.file(bannerFile!, fit: BoxFit.cover)
                                               : user.banner.isEmpty || user.banner == Constants.bannerDefault
                                                   ? const Center(
                                                       child: Icon(
@@ -141,7 +141,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                                                         size: 40,
                                                       ),
                                                     )
-                                                  : Image.network(user.banner),
+                                                  : Image.network(user.banner, fit: BoxFit.cover),
                                     ),
                                   ),
                                 ),

@@ -22,11 +22,20 @@ class CommentsScreen extends ConsumerStatefulWidget {
 
 class _CommentsScreenState extends ConsumerState<CommentsScreen> {
   final commentController = TextEditingController();
+  final focusNode = FocusNode();
 
   @override
   void dispose() {
     super.dispose();
     commentController.dispose();
+    focusNode.dispose();
+  }
+
+  void replyToUser(String username) {
+    setState(() {
+      commentController.text = '@$username ';
+    });
+    focusNode.requestFocus();
   }
 
   void addComment(Post post) {
@@ -55,6 +64,7 @@ class _CommentsScreenState extends ConsumerState<CommentsScreen> {
                   if (!isGuest)
                     Responsive(
                       child: TextField(
+                        focusNode: focusNode,
                         onSubmitted: (val) => addComment(data),
                         controller: commentController,
                         decoration: const InputDecoration(
@@ -71,7 +81,10 @@ class _CommentsScreenState extends ConsumerState<CommentsScreen> {
                               itemCount: data.length,
                               itemBuilder: (BuildContext context, int index) {
                                 final comment = data[index];
-                                return CommentCard(comment: comment);
+                                return CommentCard(
+                                  comment: comment,
+                                  onReply: () => replyToUser(comment.username),
+                                );
                               },
                             ),
                           );

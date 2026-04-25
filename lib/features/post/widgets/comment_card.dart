@@ -5,9 +5,11 @@ import 'package:reddit_tutorial/responsive/responsive.dart';
 
 class CommentCard extends ConsumerWidget {
   final Comment comment;
+  final VoidCallback? onReply;
   const CommentCard({
     super.key,
     required this.comment,
+    this.onReply,
   });
 
   @override
@@ -51,7 +53,7 @@ class CommentCard extends ConsumerWidget {
             Row(
               children: [
                 IconButton(
-                  onPressed: () {},
+                  onPressed: onReply,
                   icon: const Icon(Icons.reply),
                 ),
                 const Text('Reply'),

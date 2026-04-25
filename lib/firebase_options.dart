@@ -47,20 +47,21 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBTa5m4-ePHiM5PPrQQj4LugraI5ADEk3M',
-    appId: '1:380609523336:web:d30895dbd69584a931b93d',
-    messagingSenderId: '380609523336',
-    projectId: 'reddit-clone-tutorial-8091a',
-    authDomain: 'reddit-clone-tutorial-8091a.firebaseapp.com',
-    storageBucket: 'reddit-clone-tutorial-8091a.appspot.com',
+    apiKey: 'AIzaSyAxXqkUkh7BhnlKgHZWXqm8EidFJat5sfE',
+    appId: '1:751054622672:web:a09b6b034b1382e8fdb3d5',
+    messagingSenderId: '751054622672',
+    projectId: 'reddit-e5714',
+    authDomain: 'reddit-e5714.firebaseapp.com',
+    storageBucket: 'reddit-e5714.firebasestorage.app',
+    measurementId: 'G-0TKNNPSXEP',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAxyQ7EgDw-ZSrCTqnBStYo_OIPCfbmE-4',
-    appId: '1:380609523336:android:bb576b87cbb505fd31b93d',
-    messagingSenderId: '380609523336',
-    projectId: 'reddit-clone-tutorial-8091a',
-    storageBucket: 'reddit-clone-tutorial-8091a.appspot.com',
+    apiKey: 'AIzaSyBO4Zn7xWhLcanpeqDL3jyNn1PnWaEHTxw',
+    appId: '1:751054622672:android:59e5092b443bef41fdb3d5',
+    messagingSenderId: '751054622672',
+    projectId: 'reddit-e5714',
+    storageBucket: 'reddit-e5714.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
